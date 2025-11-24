@@ -1,4 +1,3 @@
-
 // Curriculum Structure
 export interface Topic {
     id: string;

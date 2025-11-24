@@ -1,4 +1,3 @@
-
 import { GradeCurriculum, PracticeType } from './types';
 
 export const SYSTEM_PROMPT = `

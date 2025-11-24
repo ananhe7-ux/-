@@ -74,13 +74,9 @@
         background: transparent; 
       }
       ::-webkit-scrollbar-thumb {
-        background: #cbd5e1; 
+        background: #cbd5e1;
         border-radius: 4px;
       }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #94a3b8; 
-      }
-      
       .hide-scrollbar::-webkit-scrollbar {
         display: none;
       }
@@ -97,7 +93,7 @@
       .animate-float {
         animation: float 3s ease-in-out infinite;
       }
-
+      
       .perspective-1000 {
         perspective: 1000px;
       }
@@ -112,29 +108,54 @@
       .animate-rotate-3d {
         animation: rotate-3d 10s linear infinite;
       }
-
+      
+      .animate-spin-slow {
+          animation: spin 8s linear infinite;
+      }
+      
       @keyframes fade-in-up {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
       }
       .animate-fade-in-up {
-        animation: fade-in-up 0.5s ease-out forwards;
+          animation: fade-in-up 0.5s ease-out forwards;
+      }
+      
+      @keyframes fade-in {
+          from { opacity: 0; }
+          to { opacity: 1; }
+      }
+      .animate-fade-in {
+          animation: fade-in 0.3s ease-out forwards;
+      }
+
+      @keyframes bounce-in {
+          0% { transform: scale(0.8); opacity: 0; }
+          60% { transform: scale(1.1); opacity: 1; }
+          100% { transform: scale(1); }
+      }
+      .animate-bounce-in {
+          animation: bounce-in 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      }
+      
+      /* Safe area for mobile nav */
+      .safe-area-bottom {
+          padding-bottom: env(safe-area-inset-bottom);
       }
     </style>
   <script type="importmap">
 {
   "imports": {
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
     "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "vite": "https://aistudiocdn.com/vite@^7.2.4",
+    "@vitejs/plugin-react": "https://aistudiocdn.com/@vitejs/plugin-react@^5.1.1",
+    "canvas-confetti": "https://aistudiocdn.com/canvas-confetti@^1.9.4",
     "react/": "https://aistudiocdn.com/react@^19.2.0/",
     "react": "https://aistudiocdn.com/react@^19.2.0",
-    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
-    "react-markdown": "https://aistudiocdn.com/react-markdown@^10.1.0",
     "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "canvas-confetti": "https://aistudiocdn.com/canvas-confetti@^1.9.4",
-    "@vitejs/plugin-react": "https://aistudiocdn.com/@vitejs/plugin-react@^5.1.1",
-    "vite": "https://aistudiocdn.com/vite@^7.2.4",
-    "vitest": "https://aistudiocdn.com/vitest@^4.0.13",
-    "@testing-library/react": "https://aistudiocdn.com/@testing-library/react@^16.3.0"
+    "@testing-library/react": "https://aistudiocdn.com/@testing-library/react@^16.3.0",
+    "vitest": "https://aistudiocdn.com/vitest@^4.0.13"
   }
 }
 </script>
@@ -142,6 +163,6 @@
 </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/index.tsx"></script>
-  </body>
+  <script type="module" src="/index.tsx"></script>
+</body>
 </html>
